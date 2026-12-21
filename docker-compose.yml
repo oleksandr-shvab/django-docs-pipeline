@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg19   # Postgres 19 + pgvector: он понадобится в проекте 2
+    environment:
+      POSTGRES_DB: devdocs
+      POSTGRES_USER: devdocs
+      POSTGRES_PASSWORD: devdocs
+    ports:
+      - "5435:5432"                 # 5434 занят старым RAG
+    volumes:
+      - devdocs_db:/var/lib/postgresql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devdocs -d devdocs"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  devdocs_db:

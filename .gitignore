@@ -1,0 +1,7 @@
+.env
+data/raw/
+.scrapy/
+mlflow.db
+mlruns/
+mlartifacts/
+.ipynb_checkpoints/
