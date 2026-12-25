@@ -20,7 +20,7 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # у setup-uv нет плавающего тега v10, только точные версии
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
