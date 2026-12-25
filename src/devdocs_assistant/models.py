@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import MetaData, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy import DateTime, ForeignKey, Integer, MetaData, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -30,7 +30,7 @@ class Page(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
-    sections: Mapped[list["Section"]] = relationship(
+    sections: Mapped[list[Section]] = relationship(
         back_populates="page", cascade="all, delete-orphan", order_by="Section.position"
     )
 
@@ -49,7 +49,7 @@ class Section(Base):
     word_count: Mapped[int] = mapped_column(Integer)
 
     page: Mapped[Page] = relationship(back_populates="sections")
-    code_blocks: Mapped[list["CodeBlock"]] = relationship(
+    code_blocks: Mapped[list[CodeBlock]] = relationship(
         back_populates="section", cascade="all, delete-orphan", order_by="CodeBlock.position"
     )
 

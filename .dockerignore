@@ -1,0 +1,11 @@
+# в образ копируются только нужные пути (см. Dockerfile); это ускоряет отправку контекста сборки
+.venv/
+.git/
+data/
+notebooks/
+mlruns/
+mlflow.db
+.scrapy/
+**/__pycache__/
+.*_cache/
+.env

@@ -16,5 +16,15 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://devdocs:devdocs@db:5432/devdocs
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
 volumes:
   devdocs_db:

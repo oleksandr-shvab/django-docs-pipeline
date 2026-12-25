@@ -3,7 +3,6 @@ from urllib.parse import urldefrag
 
 import scrapy
 
-
 ALLOWED_PREFIXES = (
     "https://docs.djangoproject.com/en/6.1/topics/db/",
     "https://docs.djangoproject.com/en/6.1/ref/models/",

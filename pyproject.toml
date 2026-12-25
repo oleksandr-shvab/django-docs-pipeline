@@ -1,7 +1,7 @@
 [project]
 name = "devdocs-assistant"
 version = "0.1.0"
-description = "Add your description here"
+description = "Scrapes the Django docs into Postgres and serves them through a FastAPI read API"
 readme = "README.md"
 authors = [
     { name = "Shvab Alexandr", email = "shvab.olexandr@gmail.com" }
@@ -26,6 +26,8 @@ build-backend = "uv_build"
 
 [tool.ruff]
 line-length = 100
+# примеры кода в markdown — это документация, а не код проекта
+extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
